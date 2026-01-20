@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Tag from "../tags/Tag";
 
 const PostDetails = ({ post }) => {
   return (
@@ -12,6 +13,11 @@ const PostDetails = ({ post }) => {
       />
       <h1 className="text-4xl font-bold pt-5">{post?.title}</h1>
       <h2 className="text-xl pb-3 pt-3">{post?.subtitle}</h2>
+      <div className="flex mb-4">
+        {post?.tags.map((tag) => (
+          <Tag key={tag?.id} tag={tag} />
+        ))}
+      </div>
       <div
         className="post-details"
         dangerouslySetInnerHTML={{ __html: post?.content?.html }}

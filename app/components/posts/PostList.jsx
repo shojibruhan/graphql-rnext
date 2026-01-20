@@ -1,10 +1,7 @@
-import { getAllPosts } from "@/queries/bolg-data";
 import LatestPost from "./LatestPost";
 import PostCard from "./PostCard";
 
-const PostList = async () => {
-  const posts = await getAllPosts();
-  console.log(posts[0].node);
+const PostList = ({ posts }) => {
   const latestPost = posts[0].node;
   const restPosts = posts.slice(1);
 
